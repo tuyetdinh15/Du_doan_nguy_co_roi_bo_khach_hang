@@ -26,38 +26,34 @@ MODEL_COLORS = {
 }
 
 
-def plot_confusion_matrix(cm, model_name, dataset_label, save_path):
-    """Ve ma tran nham lan [[TN, FP], [FN, TP]]; hang = nhan that, cot = nhan du doan."""
+def draw_confusion(ax, cm, title):
+    """Ve ma tran nham lan [[TN, FP], [FN, TP]] len mot truc ve co san.
+
+    Moi o ghi so khach hang va ty le (%) tren tong so khach hang cung nhan thuc te (theo hang).
+    """
     cm = np.asarray(cm)
-    fig, ax = plt.subplots(figsize=(5.2, 4.6))
-    im = ax.imshow(cm, cmap="Blues")
-    fig.colorbar(im, ax=ax, label="Số khách hàng")
+    row_pct = cm / cm.sum(axis=1, keepdims=True) * 100
+    im = ax.imshow(cm, cmap="Blues", vmin=0)
 
     ax.set_xticks([0, 1], labels=CLASS_LABELS)
     ax.set_yticks([0, 1], labels=CLASS_LABELS)
     ax.set_xlabel("Nhãn dự đoán")
     ax.set_ylabel("Nhãn thực tế")
-    ax.set_title(
-        f"Ma trận nhầm lẫn - {DISPLAY_NAMES[model_name]}\n"
-        f"({dataset_label}, ngưỡng {THRESHOLD})"
-    )
+    ax.set_title(title, fontsize=11)
 
     threshold_color = cm.max() / 2
     for i in range(2):
         for j in range(2):
             ax.text(
-                j, i, f"{cm[i, j]:,}",
-                ha="center", va="center", fontsize=13,
+                j, i, f"{cm[i, j]:,}\n({row_pct[i, j]:.1f}%)",
+                ha="center", va="center", fontsize=12,
                 color="white" if cm[i, j] > threshold_color else "black",
             )
-    fig.tight_layout()
-    fig.savefig(save_path, dpi=DPI)
-    plt.close(fig)
+    return im
 
 
-def plot_roc_curves(y_true, probs_by_model, dataset_label, save_path):
-    """Ve ROC cua cac mo hinh tren cung mot hinh, AUC tinh tu xac suat."""
-    fig, ax = plt.subplots(figsize=(6.2, 5.4))
+def draw_roc(ax, y_true, probs_by_model):
+    """Ve ROC cua cac mo hinh len mot truc ve co san, AUC tinh tu xac suat."""
     for name, prob in probs_by_model.items():
         fpr, tpr, _ = roc_curve(y_true, prob)
         auc = roc_auc_score(y_true, prob)
@@ -70,9 +66,28 @@ def plot_roc_curves(y_true, probs_by_model, dataset_label, save_path):
     ax.set_ylim(0, 1.02)
     ax.set_xlabel("Tỷ lệ dương tính giả (FPR)")
     ax.set_ylabel("Tỷ lệ dương tính thật (TPR / Recall)")
-    ax.set_title(f"Đường cong ROC - lớp Rời bỏ ({dataset_label})")
-    ax.legend(loc="lower right")
+    ax.legend(loc="lower right", fontsize=9)
     ax.grid(alpha=0.3)
+
+
+def plot_confusion_matrix(cm, model_name, dataset_label, save_path):
+    """Ma tran nham lan [[TN, FP], [FN, TP]]; hang = nhan that, cot = nhan du doan."""
+    fig, ax = plt.subplots(figsize=(6.4, 5.2))
+    im = draw_confusion(
+        ax, cm,
+        f"Ma trận nhầm lẫn - {DISPLAY_NAMES[model_name]}\n({dataset_label}, ngưỡng {THRESHOLD})",
+    )
+    fig.colorbar(im, ax=ax, label="Số khách hàng")
+    fig.tight_layout()
+    fig.savefig(save_path, dpi=DPI)
+    plt.close(fig)
+
+
+def plot_roc_curves(y_true, probs_by_model, dataset_label, save_path):
+    """Ve ROC cua cac mo hinh tren cung mot hinh."""
+    fig, ax = plt.subplots(figsize=(6.2, 5.4))
+    draw_roc(ax, y_true, probs_by_model)
+    ax.set_title(f"Đường cong ROC - lớp Rời bỏ ({dataset_label})")
     fig.tight_layout()
     fig.savefig(save_path, dpi=DPI)
     plt.close(fig)
