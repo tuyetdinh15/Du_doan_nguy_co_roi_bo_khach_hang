@@ -5,7 +5,8 @@ Quy trinh (chi doc du lieu va mo hinh da luu, khong huan luyen, khong toi uu lai
 2. So sanh tren VALID -> chon mo hinh -> ghi output/best_model.json (truoc khi dung test).
 3. Danh gia cuoi cung ca ba mo hinh tren TEST (khong dung de doi mo hinh da chon).
 4. Xuat model_comparison.csv, classification_report.txt, best_hyperparameters.json,
-   bieu do va output/README.md (so lieu lay truc tiep tu ket qua chay).
+   bieu do, bang anh, dashboard, nhan_xet_danh_gia.md va output/README.md
+   (so lieu lay truc tiep tu ket qua chay).
 
 Chay: python evaluation/compare_models.py
 """
@@ -35,6 +36,7 @@ from classification_metrics import (
     selection_key,
 )
 from plot_results import save_all_plots
+from report_visuals import print_pretty_table, save_visual_report
 
 # Ten tap dung thong nhat trong bang ket qua
 VALID_LABEL = "valid"
@@ -241,6 +243,10 @@ Thư mục này do phần **Đánh giá và so sánh mô hình** tạo ra. Toàn
 | `confusion_matrix_xgboost.png` | Ma trận nhầm lẫn XGBoost (test) |
 | `roc_curves.png` | Đường cong ROC của ba mô hình (test) |
 | `best_hyperparameters.json` | Cấu hình tối ưu tổng hợp từ metadata (không tìm kiếm lại) |
+| `bang_so_sanh.png` | Bảng kết quả valid và test, tô màu giá trị cao nhất mỗi cột |
+| `bieu_do_so_sanh.png` | Biểu đồ cột so sánh 5 chỉ số của ba mô hình (test) |
+| `dashboard_tong_hop.png` | Một trang gồm biểu đồ cột, đường cong ROC và ba ma trận nhầm lẫn |
+| `nhan_xet_danh_gia.md` | Nhận xét và đánh giá bằng lời, tự viết từ số liệu của lần chạy |
 
 ## 5. Cách chạy lại
 
@@ -306,12 +312,15 @@ def main():
     write_json(OUTPUT_DIR / "best_hyperparameters.json", hyper)
 
     save_all_plots(y_test, probs_test, dataset_label="Test")
+    save_visual_report(valid_metrics, test_metrics, y_test, probs_test, best_name)
 
     readme = build_readme(table, best_name, y_test, probs_test, valid_metrics, test_metrics, hyper)
     (OUTPUT_DIR / "README.md").write_text(readme, encoding="utf-8")
 
-    print("\n" + table.to_string(index=False))
+    print_pretty_table(valid_metrics, test_metrics, best_name)
     print(f"\nDa luu ket qua vao {OUTPUT_DIR}")
+    print(f"Nhan xet bang loi: {OUTPUT_DIR / 'nhan_xet_danh_gia.md'}")
+    print(f"Anh so sanh: {OUTPUT_DIR / 'dashboard_tong_hop.png'}, bang_so_sanh.png, bieu_do_so_sanh.png")
 
 
 if __name__ == "__main__":

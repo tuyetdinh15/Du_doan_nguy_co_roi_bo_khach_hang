@@ -1,0 +1,94 @@
+BAO CAO PHAN LOAI - DU DOAN KHACH HANG ROI BO (Churn)
+Nguong phan loai: 0.5 | Lop duong: Churn=1 (Rời bỏ)
+Mo hinh duoc chon tren valid: Random Forest
+Tap valid dung de chon mo hinh; tap test chi dung danh gia cuoi cung.
+
+======================================================================
+Logistic Regression - tap VALID (10,000 khach hang)
+======================================================================
+              precision    recall  f1-score   support
+
+Không rời bỏ     0.8257    0.6860    0.7494      6685
+      Rời bỏ     0.5279    0.7080    0.6048      3315
+
+    accuracy                         0.6933     10000
+   macro avg     0.6768    0.6970    0.6771     10000
+weighted avg     0.7270    0.6933    0.7015     10000
+
+ROC-AUC (tinh tu xac suat): 0.7749
+Ma tran nham lan: TN=4586, FP=2099, FN=968, TP=2347
+
+======================================================================
+Random Forest - tap VALID (10,000 khach hang)
+======================================================================
+              precision    recall  f1-score   support
+
+Không rời bỏ     0.8194    0.8115    0.8154      6685
+      Rời bỏ     0.6271    0.6392    0.6331      3315
+
+    accuracy                         0.7544     10000
+   macro avg     0.7232    0.7254    0.7243     10000
+weighted avg     0.7556    0.7544    0.7550     10000
+
+ROC-AUC (tinh tu xac suat): 0.8091
+Ma tran nham lan: TN=5425, FP=1260, FN=1196, TP=2119
+
+======================================================================
+XGBoost - tap VALID (10,000 khach hang)
+======================================================================
+              precision    recall  f1-score   support
+
+Không rời bỏ     0.8184    0.8135    0.8159      6685
+      Rời bỏ     0.6283    0.6359    0.6321      3315
+
+    accuracy                         0.7546     10000
+   macro avg     0.7233    0.7247    0.7240     10000
+weighted avg     0.7554    0.7546    0.7550     10000
+
+ROC-AUC (tinh tu xac suat): 0.8093
+Ma tran nham lan: TN=5438, FP=1247, FN=1207, TP=2108
+
+======================================================================
+Logistic Regression - tap TEST (10,000 khach hang)
+======================================================================
+              precision    recall  f1-score   support
+
+Không rời bỏ     0.8188    0.6744    0.7396      6686
+      Rời bỏ     0.5155    0.6989    0.5933      3314
+
+    accuracy                         0.6825     10000
+   macro avg     0.6671    0.6866    0.6665     10000
+weighted avg     0.7183    0.6825    0.6911     10000
+
+ROC-AUC (tinh tu xac suat): 0.7690
+Ma tran nham lan: TN=4509, FP=2177, FN=998, TP=2316
+
+======================================================================
+Random Forest - tap TEST (10,000 khach hang)
+======================================================================
+              precision    recall  f1-score   support
+
+Không rời bỏ     0.8091    0.8093    0.8092      6686
+      Rời bỏ     0.6150    0.6147    0.6149      3314
+
+    accuracy                         0.7448     10000
+   macro avg     0.7120    0.7120    0.7120     10000
+weighted avg     0.7448    0.7448    0.7448     10000
+
+ROC-AUC (tinh tu xac suat): 0.8002
+Ma tran nham lan: TN=5411, FP=1275, FN=1277, TP=2037
+
+======================================================================
+XGBoost - tap TEST (10,000 khach hang)
+======================================================================
+              precision    recall  f1-score   support
+
+Không rời bỏ     0.8081    0.8112    0.8097      6686
+      Rời bỏ     0.6162    0.6113    0.6138      3314
+
+    accuracy                         0.7450     10000
+   macro avg     0.7121    0.7113    0.7117     10000
+weighted avg     0.7445    0.7450    0.7447     10000
+
+ROC-AUC (tinh tu xac suat): 0.8025
+Ma tran nham lan: TN=5424, FP=1262, FN=1288, TP=2026
